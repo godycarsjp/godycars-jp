@@ -16,11 +16,11 @@ main{padding:28px 5% 60px}.sectiontop{display:flex;justify-content:space-between
 .card img{width:100%;height:215px;object-fit:cover;background:#222}.content{padding:18px}.content h3{margin:0 0 9px;font-size:21px}.price{font-size:25px;font-weight:900;color:#ff4655;margin:8px 0 14px}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.specs span{font-size:12px;color:#ddd;background:#292929;padding:7px 9px;border-radius:5px}
 .status{display:inline-block;color:#8df0a2;background:#16351e;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:bold;margin-bottom:12px}
-.contacts{border-top:1px solid #333;padding-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.contacts a{font-size:13px;text-align:center;padding:11px 6px;border-radius:6px;background:#176b39;color:white;text-decoration:none;font-weight:bold}
+.contacts{border-top:1px solid #333;padding-top:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.contacts a{font-size:13px;text-align:center;padding:11px 6px;border-radius:6px;background:#176b39;color:white;text-decoration:none;font-weight:bold}
 footer{padding:25px 5%;border-top:1px solid #333;color:#999;text-align:center;font-size:13px}
 @media(max-width:420px){.contacts{grid-template-columns:1fr}.card img{height:190px}}
 </style></head><body>
-<header><img src="assets/logo.jpeg" alt="Godycars JP"><div class="brand">GODYCARS JP<small>SEMINUEVOS · TU MEJOR OPCIÓN</small></div></header>
+<header><img src="logo.jpeg" alt="Godycars JP"><div class="brand">GODYCARS JP<small>SEMINUEVOS · TU MEJOR OPCIÓN</small></div></header>
 <section class="hero"><h1>Encuentra tu <span>próximo auto</span></h1><p>Seminuevos seleccionados. Conoce nuestro inventario y pregunta directamente por WhatsApp. ¡Estamos para ayudarte!</p><div class="actions"><a class="btn" href="#inventario">Ver inventario</a><a class="btn alt" href="https://wa.me/525613526893" target="_blank" rel="noopener">Contactar por WhatsApp</a></div></section>
 <main id="inventario"><div class="sectiontop"><div><h2>Inventario disponible</h2><p>Precios en pesos mexicanos (MXN). Confirma disponibilidad y condiciones con un asesor.</p></div></div><div class="grid" id="cars"></div></main>
 <footer>© <span id="year"></span> Godycars JP · Seminuevos. Precios y disponibilidad sujetos a confirmación.</footer>
@@ -30,10 +30,16 @@ const cars=[
 {name:"Volkswagen Passat V6",year:2017,price:268500,km:"88,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"passat.jpeg"},
 {name:"Honda HR-V Touring",year:2024,price:458500,km:"36,000 km",invoice:"Factura original",status:"Disponible",photo:"hrv.jpeg"},
 {name:"Land Rover Range Rover Evoque",year:2023,price:798500,km:"37,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"evoque.jpeg"},
-{name:"Nissan Urvan Panel",year:2021,price:408500,km:"72,000 km",invoice:"Factura original",status:"Disponible",photo:""},
+{name:"Nissan Urvan Panel",year:2021,price:408500,km:"72,000 km",invoice:"Factura original",status:"Disponible",photo:"urvan.jpeg"},
 {name:"Toyota RAV4 Limited Hybrid",year:2019,price:438500,km:"75,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"rav4.jpeg"}
 ];
 const money=n=>n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
-document.getElementById("cars").innerHTML=cars.map(c=>`<article class="card">${c.photo?`<img src="${c.photo}" alt="${c.name}" loading="lazy">`:`<div style="height:215px;display:grid;place-items:center;background:#222;color:#aaa">Foto próximamente</div>`}<div class="content"><span class="status">${c.status}</span><h3>${c.name} ${c.year}</h3><div class="price">${money(c.price)}</div><div class="specs"><span>${c.km}</span><span>${c.invoice}</span></div><div class="contacts"><a href="https://wa.me/525613526893?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Emiliano · WhatsApp</a><a href="https://wa.me/525518127947?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Rafael · WhatsApp</a></div></div></article>`).join("");
+document.getElementById("cars").innerHTML=cars.map(c=>`<article class="card">${c.photo?`<img src="${c.photo}" alt="${c.name}" loading="lazy">`:`<div style="height:215px;display:grid;place-items:center;background:#222;color:#aaa">Foto próximamente</div>`}<div class="content"><span class="status">${c.status}</span><h3>${c.name} ${c.year}</h3><div class="price">${money(c.price)}</div><div class="specs"><span>${c.km}</span><span>${c.invoice}</span></div><div class="contacts">
+<a href="https://wa.me/525613526893?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Emiliano · WhatsApp</a>
+<a href="https://wa.me/525518127947?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Rafael · WhatsApp</a>
+<a href="https://wa.me/525547733382?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Cristopher · WhatsApp</a>
+<a href="https://wa.me/525541834993?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Jesús · WhatsApp</a>
+<a href="https://wa.me/525586680017?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Mónica · WhatsApp</a>
+</div></div></article>`).join("");
 document.getElementById("year").textContent=new Date().getFullYear();
 </script></body></html>
