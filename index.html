@@ -26,12 +26,12 @@ footer{padding:25px 5%;border-top:1px solid #333;color:#999;text-align:center;fo
 <footer>© <span id="year"></span> Godycars JP · Seminuevos. Precios y disponibilidad sujetos a confirmación.</footer>
 <script>
 const cars=[
-{name:"Nissan X-Trail Sense 3 Row",year:2020,price:288500,km:"49,000 km",invoice:"Factura original",status:"Disponible",photo:"assets/xtrail.jpeg"},
-{name:"Volkswagen Passat V6",year:2017,price:268500,km:"88,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"assets/passat.jpeg"},
-{name:"Honda HR-V Touring",year:2024,price:458500,km:"36,000 km",invoice:"Factura original",status:"Disponible",photo:"assets/hrv.jpeg"},
-{name:"Land Rover Range Rover Evoque",year:2023,price:798500,km:"37,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"assets/evoque.jpeg"},
+{name:"Nissan X-Trail Sense 3 Row",year:2020,price:288500,km:"49,000 km",invoice:"Factura original",status:"Disponible",photo:"xtrail.jpeg"},
+{name:"Volkswagen Passat V6",year:2017,price:268500,km:"88,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"passat.jpeg"},
+{name:"Honda HR-V Touring",year:2024,price:458500,km:"36,000 km",invoice:"Factura original",status:"Disponible",photo:"hrv.jpeg"},
+{name:"Land Rover Range Rover Evoque",year:2023,price:798500,km:"37,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"evoque.jpeg"},
 {name:"Nissan Urvan Panel",year:2021,price:408500,km:"72,000 km",invoice:"Factura original",status:"Disponible",photo:""},
-{name:"Toyota RAV4 Limited Hybrid",year:2019,price:438500,km:"75,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"assets/rav4.jpeg"}
+{name:"Toyota RAV4 Limited Hybrid",year:2019,price:438500,km:"75,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"rav4.jpeg"}
 ];
 const money=n=>n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
 document.getElementById("cars").innerHTML=cars.map(c=>`<article class="card">${c.photo?`<img src="${c.photo}" alt="${c.name}" loading="lazy">`:`<div style="height:215px;display:grid;place-items:center;background:#222;color:#aaa">Foto próximamente</div>`}<div class="content"><span class="status">${c.status}</span><h3>${c.name} ${c.year}</h3><div class="price">${money(c.price)}</div><div class="specs"><span>${c.km}</span><span>${c.invoice}</span></div><div class="contacts"><a href="https://wa.me/525613526893?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Emiliano · WhatsApp</a><a href="https://wa.me/525518127947?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Rafael · WhatsApp</a></div></div></article>`).join("");
