@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Seminuevos Godycars JP. Encuentra tu próximo auto. Consulta disponibilidad por WhatsApp.">
 <title>Godycars JP | Seminuevos</title>
 <style>
@@ -9,24 +12,18 @@ header{background:linear-gradient(120deg,#080808,#1b1b1b);border-bottom:3px soli
 header img{width:115px;height:auto;background:white;border-radius:8px}header .brand{font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:1px}header small{display:block;color:#ccc;font-size:13px;letter-spacing:2px;margin-top:5px}
 .hero{padding:52px 5% 38px;background:radial-gradient(ellipse at 80% 20%,#4b1017 0,transparent 45%),#101010}
 .hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px;text-transform:uppercase}.hero h1 span{color:var(--red)}.hero p{color:#ccc;font-size:17px;max-width:650px;line-height:1.5}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:7px;font-weight:bold;background:var(--red);color:white}.btn.alt{background:#252525;border:1px solid #555}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:7px;font-weight:bold;background:var(--red);color:white;border:0;cursor:pointer}.btn.alt{background:#252525;border:1px solid #555}
 main{padding:28px 5% 60px}.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.sectiontop h2{font-size:28px;margin:10px 0}.sectiontop p{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}
 .card{background:var(--panel);border:1px solid #303030;border-radius:13px;overflow:hidden;box-shadow:0 8px 24px #0008}
-.card img{width:100%;height:215px;object-fit:cover;background:#222}.content{padding:18px}.content h3{margin:0 0 9px;font-size:21px}.price{font-size:25px;font-weight:900;color:#ff4655;margin:8px 0 14px}
+.card img{width:100%;height:215px;object-fit:cover;background:#222}.photo-placeholder{height:215px;display:grid;place-items:center;background:#222;color:#aaa}
+.content{padding:18px}.content h3{margin:0 0 9px;font-size:21px}.price{font-size:25px;font-weight:900;color:#ff4655;margin:8px 0 14px}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.specs span{font-size:12px;color:#ddd;background:#292929;padding:7px 9px;border-radius:5px}
 .status{display:inline-block;color:#8df0a2;background:#16351e;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.status.apartado{color:#ffe29a;background:#4a3512}.status.vendido{color:#ffc0c0;background:#4a1717}
 .contacts{border-top:1px solid #333;padding-top:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.contacts a{font-size:13px;text-align:center;padding:11px 6px;border-radius:6px;background:#176b39;color:white;text-decoration:none;font-weight:bold}
 footer{padding:25px 5%;border-top:1px solid #333;color:#999;text-align:center;font-size:13px}
-@media(max-width:420px){.contacts{grid-template-columns:1fr}.card img{height:190px}}
-
-.finance-embed{margin:34px 0 10px;background:linear-gradient(145deg,#171717,#101010);border:1px solid #3a3a3a;border-top:3px solid var(--red);border-radius:14px;padding:22px}
-.finance-embed h2{margin:0 0 8px;font-size:28px}.finance-embed>p{color:#bbb;line-height:1.5}
-.finance-frame-wrap{width:100%;height:min(1050px,120vh);min-height:780px;overflow:hidden;border:1px solid #444;border-radius:10px;background:#fff}
-.finance-frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}
-.finance-fallback{font-size:13px!important}.finance-fallback a{color:#ff6470}
-@media(max-width:600px){.finance-embed{padding:14px}.finance-frame-wrap{min-height:850px;height:1000px}}
-
+@media(max-width:420px){.contacts{grid-template-columns:1fr}.card img,.photo-placeholder{height:190px}}
 .finance{margin:34px 0 10px;background:linear-gradient(145deg,#171717,#101010);border:1px solid #3a3a3a;border-top:3px solid var(--red);border-radius:14px;padding:22px}
 .finance h2{margin:0 0 8px;font-size:28px}.finance>p{color:#bbb;line-height:1.5}
 .finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:15px;margin-top:18px}
@@ -37,49 +34,40 @@ footer{padding:25px 5%;border-top:1px solid #333;color:#999;text-align:center;fo
 .finance-result .detail{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #444;color:#ddd;font-size:14px}
 .finance-note{font-size:12px!important;color:#999!important;margin-top:12px}
 .finance-cta{display:inline-block;text-align:center;margin-top:14px;background:#176b39;color:#fff;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:bold}
-
 .filters,.finder{margin:22px 0;background:#151515;border:1px solid #333;border-radius:12px;padding:18px}
 .filters h3,.finder h3{margin:0 0 12px}
 .filter-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .filters label,.finder label{display:block;color:#ddd;font-size:13px;margin-bottom:6px}
 .filters select,.finder input{width:100%;padding:12px;border:1px solid #555;border-radius:7px;background:#222;color:#fff;font-size:15px}
-.finder p{color:#bbb;line-height:1.5}
-.finder-result{margin-top:14px;color:#ddd;line-height:1.6}
+.finder p{color:#bbb;line-height:1.5}.finder-result{margin-top:14px;color:#ddd;line-height:1.6}
 .verified{display:inline-block;color:#b9f7c8;background:#12351e;border:1px solid #276b3b;padding:7px 9px;border-radius:6px;font-size:12px;font-weight:bold;margin:0 0 8px}
 .warranty{display:block;color:#fff;background:#3b2024;border:1px solid #8d303a;padding:7px 9px;border-radius:6px;font-size:12px;font-weight:bold;margin:0 0 10px}
-
 .sell-car{margin:34px 0 10px;background:linear-gradient(145deg,#191919,#101010);border:1px solid #3a3a3a;border-top:3px solid var(--red);border-radius:14px;padding:24px}
-.sell-car h2{margin:0 0 10px;font-size:clamp(25px,4vw,32px);text-transform:uppercase}
-.sell-car p{color:#ccc;line-height:1.55}
+.sell-car h2{margin:0 0 10px;font-size:clamp(25px,4vw,32px);text-transform:uppercase}.sell-car p{color:#ccc;line-height:1.55}
 .sell-car ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px 20px;padding-left:20px;color:#eee}
-.sell-car .sell-note{font-size:13px;color:#aaa}
-.sell-car .sell-btn{display:inline-block;margin-top:10px;padding:14px 20px;border-radius:8px;background:#176b39;color:#fff;text-decoration:none;font-weight:800;text-align:center}
-
+.sell-car .sell-note{font-size:13px;color:#aaa}.sell-car .sell-btn{display:inline-block;margin-top:10px;padding:14px 20px;border-radius:8px;background:#176b39;color:#fff;text-decoration:none;font-weight:800;text-align:center}
 .branches{margin:34px 0;background:#111;border:1px solid #383838;border-radius:14px;padding:24px}
-.branches h2{margin:0 0 16px;text-transform:uppercase}
-.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.branch-card{background:#1b1b1b;border:1px solid #383838;border-radius:10px;padding:18px}
-.branch-card h3{margin:0 0 9px;color:#fff}
-.branch-card p{color:#ccc;line-height:1.5}
-.branch-card a{display:inline-block;margin-top:8px;padding:11px 15px;background:#c8202f;color:#fff;text-decoration:none;border-radius:7px;font-weight:800}
-</style></head><body>
+.branches h2{margin:0 0 16px;text-transform:uppercase}.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.branch-card{background:#1b1b1b;border:1px solid #383838;border-radius:10px;padding:18px}.branch-card h3{margin:0 0 9px;color:#fff}
+.branch-card p{color:#ccc;line-height:1.5}.branch-card a{display:inline-block;margin-top:8px;padding:11px 15px;background:#c8202f;color:#fff;text-decoration:none;border-radius:7px;font-weight:800}
+.inventory-section{margin-top:28px}.inventory-section h2{font-size:26px;margin:0 0 8px}.inventory-section p{color:#aaa;margin:0}
+</style>
+</head>
+<body>
 <header><img src="logo.jpeg" alt="Godycars JP"><div class="brand">GODYCARS JP<small>SEMINUEVOS · TU MEJOR OPCIÓN</small></div></header>
 <section class="hero"><h1>Encuentra tu <span>próximo auto</span></h1><p>Seminuevos seleccionados. Conoce nuestro inventario y pregunta directamente por WhatsApp. ¡Estamos para ayudarte!</p><div class="actions"><a class="btn" href="#inventario">Ver inventario</a><a class="btn alt" href="#financiamiento">Calcular financiamiento</a><a class="btn alt" href="https://wa.me/525613526893" target="_blank" rel="noopener">Contactar por WhatsApp</a></div></section>
-<main id="inventario"><div class="sectiontop"><div><h2>Inventario disponible</h2><p>Precios en pesos mexicanos (MXN). Confirma disponibilidad y condiciones con un asesor.</p></div></div>
+<main id="inventario">
+<div class="sectiontop"><div><h2>Inventario disponible</h2><p>Precios en pesos mexicanos (MXN). Confirma disponibilidad y condiciones con un asesor.</p></div></div>
 <div class="filters"><h3>Encuentra tu auto</h3><div class="filter-row">
 <div><label for="filter-brand">Marca</label><select id="filter-brand"><option value="">Todas las marcas</option></select></div>
 <div><label for="filter-year">Año</label><select id="filter-year"><option value="">Todos los años</option></select></div>
 </div></div>
-<div class="finder"><h3>¿Qué auto está a mi alcance?</h3>
-<p>Indica cuánto tienes para el enganche y cuánto puedes pagar al mes. Te mostraremos opciones que podrían ajustarse a tu presupuesto. Enganche mínimo del 30%.</p>
-<div class="filter-row">
-<div><label for="budget-down">Enganche disponible (MXN)</label><input id="budget-down" type="number" min="0" placeholder="Ej. 100000"></div>
-<div><label for="budget-monthly">Mensualidad máxima (MXN)</label><input id="budget-monthly" type="number" min="0" placeholder="Ej. 8000"></div>
-</div>
-<button class="btn" id="budget-search" type="button" style="margin-top:12px;border:0;cursor:pointer">Buscar vehículos</button>
-<div class="finder-result" id="budget-results" aria-live="polite"></div>
-</div>
+<div class="finder"><h3>¿Qué auto está a mi alcance?</h3><p>Indica cuánto tienes para el enganche y cuánto puedes pagar al mes. Te mostraremos opciones que podrían ajustarse a tu presupuesto. Enganche mínimo del 30%.</p>
+<div class="filter-row"><div><label for="budget-down">Enganche disponible (MXN)</label><input id="budget-down" type="number" min="0" placeholder="Ej. 100000"></div><div><label for="budget-monthly">Mensualidad máxima (MXN)</label><input id="budget-monthly" type="number" min="0" placeholder="Ej. 8000"></div></div>
+<button class="btn" id="budget-search" type="button" style="margin-top:12px">Buscar vehículos</button><div class="finder-result" id="budget-results" aria-live="polite"></div></div>
 <div class="grid" id="cars"></div>
+<section class="inventory-section" id="apartados"><h2>Vehículos apartados</h2><p>Unidades con apartado; consulta con un asesor si siguen disponibles.</p><div class="grid" id="reserved-cars"></div></section>
+<section class="inventory-section" id="vendidos"><h2>Vehículos vendidos</h2><p>Unidades que ya fueron vendidas por Godycars JP.</p><div class="grid" id="sold-cars"></div></section>
 </main>
 
 <section class="finance" id="financiamiento">
@@ -91,53 +79,25 @@ footer{padding:25px 5%;border-top:1px solid #333;color:#999;text-align:center;fo
 <div><label for="finance-down">Enganche (%) — mínimo 30%</label><input id="finance-down" type="number" min="30" max="90" step="1" value="30"></div>
 <div><label for="finance-months">Plazo</label><select id="finance-months"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48" selected>48 meses</option><option value="60">60 meses</option><option value="72">72 meses</option><option value="84">84 meses</option></select></div>
 </div>
-<div class="finance-result" aria-live="polite">
-<div>Mensualidad estimada</div><strong id="finance-payment">$0 MXN</strong>
-<div class="detail"><span>Enganche</span><b id="finance-down-value">$0</b></div>
-<div class="detail"><span>Monto financiado</span><b id="finance-principal">$0</b></div>
-<div class="detail"><span>Plazo</span><b id="finance-term">48 meses</b></div>
-<div class="detail"><span>Total estimado de mensualidades</span><b id="finance-total">$0</b></div>
+<div class="finance-result" aria-live="polite"><div>Mensualidad estimada</div><strong id="finance-payment">$0 MXN</strong>
+<div class="detail"><span>Enganche</span><b id="finance-down-value">$0</b></div><div class="detail"><span>Monto financiado</span><b id="finance-principal">$0</b></div><div class="detail"><span>Plazo</span><b id="finance-term">48 meses</b></div><div class="detail"><span>Total estimado de mensualidades</span><b id="finance-total">$0</b></div>
 <a class="finance-cta" id="finance-whatsapp" href="https://wa.me/525613526893" target="_blank" rel="noopener">Solicitar cotización por WhatsApp</a>
-<p class="finance-note">IMPORTANTE: Esta es únicamente una aproximación de cotización de financiamiento, no una oferta ni aprobación de crédito. La mensualidad puede cambiar según la evaluación del perfil crediticio y el historial en Buró de Crédito; si el perfil representa mayor riesgo, la tasa o las condiciones podrían ser más altas. La tasa real, el enganche, el plazo y el pago final serán determinados por la financiera. El cálculo usa como referencia una tasa anual del 21% y no incluye seguros, comisiones, impuestos ni otros cargos.</p>
-</div>
+<p class="finance-note">IMPORTANTE: Esta es únicamente una aproximación de cotización de financiamiento, no una oferta ni aprobación de crédito. La mensualidad puede cambiar según la evaluación del perfil crediticio y el historial en Buró de Crédito; si el perfil representa mayor riesgo, la tasa o las condiciones podrían ser más altas. La tasa real, el enganche, el plazo y el pago final serán determinados por la financiera. El cálculo usa como referencia una tasa anual del 21% y no incluye seguros, comisiones, impuestos ni otros cargos.</p></div>
 </section>
 
-<section class="sell-car" id="vende-tu-auto">
-  <h2>¿Quieres vender tu auto?</h2>
-  <p><strong>¡En Godycars JP te ayudamos a venderlo!</strong> Envíanos fotos de tu vehículo y compártenos estos datos:</p>
-  <ul>
-    <li>Marca</li>
-    <li>Modelo y versión</li>
-    <li>Año</li>
-    <li>Kilometraje</li>
-    <li>Precio que solicitas</li>
-    <li>Estado general del vehículo</li>
-    <li>Tipo de factura</li>
-  </ul>
-  <p class="sell-note">Al abrir WhatsApp, envía el mensaje y adjunta las fotografías de tu auto. Tu propuesta llegará exclusivamente a Emiliano.</p>
-  <a class="sell-btn" href="https://wa.me/525613526893?text=Hola%20Emiliano%2C%20quiero%20ofrecer%20mi%20auto%20para%20venta%20con%20Godycars%20JP.%0A%0AMarca%3A%0AModelo%20y%20versi%C3%B3n%3A%0AA%C3%B1o%3A%0AKilometraje%3A%0APrecio%20que%20solicito%3A%0AEstado%20general%3A%0ATipo%20de%20factura%3A%0A%0AAdjunto%20fotos%20del%20veh%C3%ADculo." target="_blank" rel="noopener">ENVÍANOS FOTOS Y DATOS POR WHATSAPP</a>
-</section>
+<section class="sell-car" id="vende-tu-auto"><h2>¿Quieres vender tu auto?</h2><p><strong>¡En Godycars JP te ayudamos a venderlo!</strong> Envíanos fotos de tu vehículo y compártenos estos datos:</p>
+<ul><li>Marca</li><li>Modelo y versión</li><li>Año</li><li>Kilometraje</li><li>Precio que solicitas</li><li>Estado general del vehículo</li><li>Tipo de factura</li></ul>
+<p class="sell-note">Al abrir WhatsApp, envía el mensaje y adjunta las fotografías de tu auto. Tu propuesta llegará exclusivamente a Emiliano.</p>
+<a class="sell-btn" href="https://wa.me/525613526893?text=Hola%20Emiliano%2C%20quiero%20ofrecer%20mi%20auto%20para%20venta%20con%20Godycars%20JP.%0A%0AMarca%3A%0AModelo%20y%20versi%C3%B3n%3A%0AA%C3%B1o%3A%0AKilometraje%3A%0APrecio%20que%20solicito%3A%0AEstado%20general%3A%0ATipo%20de%20factura%3A%0A%0AAdjunto%20fotos%20del%20veh%C3%ADculo." target="_blank" rel="noopener">ENVÍANOS FOTOS Y DATOS POR WHATSAPP</a></section>
 
-
-<section class="branches" id="sucursales">
-  <h2>Nuestras sucursales</h2>
-  <div class="branch-grid">
-    <article class="branch-card">
-      <h3>Godycars JP Sur</h3>
-      <p>Av. Insurgentes Sur 1729, Puerta 1, Guadalupe Inn, Álvaro Obregón, 01020, Ciudad de México.</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=Av.%20Insurgentes%20Sur%201729%20Puerta%201%2C%20Guadalupe%20Inn%2C%20%C3%81lvaro%20Obreg%C3%B3n%2C%2001020%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">CÓMO LLEGAR</a>
-    </article>
-    <article class="branch-card">
-      <h3>Seminuevos Godycars JP Vallejo</h3>
-      <p>Ubicación en Vallejo, Ciudad de México.</p>
-      <a href="https://maps.google.com/?q=19.503643,-99.149429" target="_blank" rel="noopener">CÓMO LLEGAR</a>
-    </article>
-  </div>
-</section>
-
+<section class="branches" id="sucursales"><h2>Nuestras sucursales</h2><div class="branch-grid">
+<article class="branch-card"><h3>Godycars JP Sur</h3><p>Av. Insurgentes Sur 1729, Puerta 1, Guadalupe Inn, Álvaro Obregón, 01020, Ciudad de México.</p><a href="https://www.google.com/maps/search/?api=1&query=Av.%20Insurgentes%20Sur%201729%20Puerta%201%2C%20Guadalupe%20Inn%2C%20%C3%81lvaro%20Obreg%C3%B3n%2C%2001020%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">CÓMO LLEGAR</a></article>
+<article class="branch-card"><h3>Seminuevos Godycars JP Vallejo</h3><p>Ubicación en Vallejo, Ciudad de México.</p><a href="https://maps.google.com/?q=19.503643,-99.149429" target="_blank" rel="noopener">CÓMO LLEGAR</a></article>
+</div></section>
 <footer>© <span id="year"></span> Godycars JP · Seminuevos. Precios y disponibilidad sujetos a confirmación.</footer>
+
 <script>
-const cars=[
+const cars = [
 {name:"Nissan X-Trail Sense 3 Row",year:2020,price:288500,km:"49,000 km",invoice:"Factura original",status:"Disponible",photo:"xtrail.jpeg"},
 {name:"Volkswagen Passat V6",year:2017,price:268500,km:"88,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"passat.jpeg"},
 {name:"Honda HR-V Touring",year:2024,price:458500,km:"36,000 km",invoice:"Factura original",status:"Disponible",photo:"hrv.jpeg"},
@@ -149,28 +109,72 @@ const cars=[
 {name:"Toyota Sienna Limited",year:2022,price:728500,km:"42,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"sienna.webp"},
 {name:"Chevrolet Silverado Custom",year:2025,price:888500,km:"13,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"silverado.webp"},
 {name:"CUPRA Formentor 310 HP",year:2023,price:618500,km:"18,000 km",invoice:"Factura original",status:"Disponible",photo:"formentor.webp"},
-{name:"Nissan Versa Advance AT",year:2019,price:198500,km:"66,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"versa.webp"},
+{name:"Nissan Versa Advance AT",year:2019,price:198500,km:"66,000 km",invoice:"Factura de empresa",status:"Apartado",photo:"versa.webp"},
 {name:"Toyota Yaris GR Circuit Package",year:2023,price:688500,km:"12,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"yaris-gr.webp"},
-{name:"Volkswagen Tiguan Comfortline",year:2024,price:518500,km:"17,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"tiguan.webp"}
+{name:"Volkswagen Tiguan Comfortline",year:2024,price:518500,km:"17,000 km",invoice:"Factura de agencia",status:"Vendido",photo:"tiguan.webp"},
+{name:"GMC Sierra Denali Crew Cab",year:2020,price:778500,km:"Kilometraje no especificado",invoice:"Factura de empresa",status:"Vendido",photo:""},
+{name:"Chevrolet Beat LT",year:2019,price:145500,km:"88,000 km",invoice:"Factura de agencia",status:"Disponible",photo:""},
+{name:"Hyundai Ioniq Limited Hybrid",year:2020,price:298500,km:"53,000 km",invoice:"Factura de agencia",status:"Disponible",photo:""},
+{name:"Ford Bronco Sport Badlands",year:2021,price:468500,km:"26,000 km",invoice:"Factura de agencia",status:"Disponible",photo:""},
+{name:"GMC Sierra AT4",year:2020,price:868500,km:"52,000 km",invoice:"Factura original",status:"Disponible",photo:""},
+{name:"SEAT Cupra 290",year:2020,price:418500,km:"41,000 km",invoice:"Factura de empresa",status:"Vendido",photo:""},
+{name:"Toyota Avanza XLE",year:2023,price:338500,km:"46,000 km",invoice:"Factura original (único dueño)",status:"Disponible",photo:""},
+{name:"Volkswagen Taos Comfortline",year:2025,price:448500,km:"15,000 km",invoice:"Factura de empresa",status:"Disponible",photo:""},
+{name:"Volkswagen Golf R",year:2018,price:688500,km:"36,000 km",invoice:"Factura de empresa",status:"Disponible",photo:""},
+{name:"Volkswagen Golf GTI",year:2011,price:388500,km:"60,000 km",invoice:"Factura original (un dueño)",status:"Disponible",photo:""},
+{name:"Kia Soul EX",year:2022,price:308500,km:"32,000 km",invoice:"Factura de agencia",status:"Disponible",photo:""},
+{name:"Dodge Challenger",year:2016,price:378500,km:"57,000 km",invoice:"Factura de empresa",status:"Apartado",photo:""},
+{name:"Toyota Prius Premium Híbrido",year:2025,price:538500,km:"13,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Toyota RAV4 Limited Híbrida",year:2020,price:478500,km:"66,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"SEAT Formentor Cupra VZ",year:2023,price:598500,km:"18,000 km",invoice:"Factura original",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Ford Bronco Everglades",year:2024,price:1168500,km:"33,000 km",invoice:"Factura original",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Ford F-350 XL Super Duty Chasis",year:2020,price:638500,km:"93,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Chevrolet Captiva LT",year:2024,price:308500,km:"19,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Audi A1 Ego",year:2022,price:348500,km:"29,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Hyundai Grand i10 GL Mid Sedan",year:2024,price:238500,km:"34,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Chevrolet Tahoe High Country G.",year:2023,price:1158500,km:"60,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Volkswagen Taos Trendline",year:2026,price:438500,km:"12,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"MINI Cooper S Salt",year:2018,price:298500,km:"36,000 km",invoice:"Factura de agencia",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Volkswagen Jetta GLI",year:2023,price:498500,km:"38,000 km",invoice:"Factura de empresa",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"BMW G310 GS",year:2025,price:119500,km:"88 km",invoice:"Factura original (único dueño)",status:"Disponible",photo:"",notes:"Motocicleta · Pagos al corriente · Duplicado de llave"},
+{name:"Honda CBR 1000RR",year:2006,price:158500,km:"16,000 km",invoice:"Factura original",status:"Disponible",photo:"",notes:"Motocicleta · Pagos al corriente"},
+{name:"Toyota Sienna XLE Piel Hybrid",year:2022,price:708500,km:"39,000 km",invoice:"Factura original",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Hyundai Grand i10 GL Mid",year:2022,price:218500,km:"25,000 km",invoice:"Factura original",status:"Disponible",photo:"",notes:"Pagos al corriente · Duplicado de llave"},
+{name:"Volkswagen Virtus Trendline",year:2025,price:288500,km:"15,000 km",invoice:"Factura de empresa",status:"Disponible",photo:""}
+];
+
+const sellers = [
+{label:"Emiliano",number:"525613526893"},
+{label:"Rafael",number:"525518127947"},
+{label:"Cristofer",number:"525547733382"},
+{label:"Jesús",number:"525541834993"},
+{label:"Mónica",number:"525586680017"},
+{label:"Alma Delia · solo con cita",number:"525615044943"}
 ];
 const money=n=>n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
-function renderCars(list=cars){document.getElementById("cars").innerHTML=list.map(c=>`<article class="card">${c.photo?`<img src="${c.photo}" alt="${c.name}" loading="lazy">`:`<div style="height:215px;display:grid;place-items:center;background:#222;color:#aaa">Foto próximamente</div>`}<div class="content"><span class="status">${c.status}</span><div class="verified">✓ Unidad revisada legalmente</div><div class="warranty">3 años de garantía en motor y transmisión, incluidos en el precio publicado</div><h3>${c.name} ${c.year}</h3><div class="price">${money(c.price)}</div><div class="specs"><span>${c.km}</span><span>${c.invoice}</span></div><div class="contacts">
-<a href="https://wa.me/525613526893?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Emiliano · WhatsApp</a>
-<a href="https://wa.me/525518127947?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Rafael · WhatsApp</a>
-<a href="https://wa.me/525547733382?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Cristopher · WhatsApp</a>
-<a href="https://wa.me/525541834993?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Jesús · WhatsApp</a>
-<a href="https://wa.me/525586680017?text=${encodeURIComponent('Hola, me interesa el '+c.name+' '+c.year)}" target="_blank" rel="noopener">Mónica · WhatsApp</a>
-</div></div></article>`).join("");}
-renderCars();
-
+function cardHTML(c){
+ const statusClass=c.status==="Apartado"?"apartado":c.status==="Vendido"?"vendido":"";
+ const photo=c.photo?`<img src="${c.photo}" alt="${c.name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;photo-placeholder&quot;>Foto por agregar</div>'">`:`<div class="photo-placeholder">Foto por agregar</div>`;
+ const contactLinks=sellers.map(s=>`<a href="https://wa.me/${s.number}?text=${encodeURIComponent("Hola, me interesa el "+c.name+" "+c.year)}" target="_blank" rel="noopener">${s.label} · WhatsApp</a>`).join("");
+ return `<article class="card">${photo}<div class="content"><span class="status ${statusClass}">${c.status}</span><div class="verified">✓ Unidad revisada legalmente</div><div class="warranty">3 años de garantía en motor y transmisión, incluidos en el precio publicado</div><h3>${c.name} ${c.year}</h3><div class="price">${money(c.price)}</div><div class="specs"><span>${c.km}</span><span>${c.invoice}</span>${c.notes?`<span>${c.notes}</span>`:""}</div><div class="contacts">${contactLinks}</div></div></article>`;
+}
+function renderCars(list, targetId="cars"){
+ document.getElementById(targetId).innerHTML=list.length?list.map(cardHTML).join(""):'<p style="color:#aaa">No hay unidades en esta sección por el momento.</p>';
+}
+const availableCars=cars.filter(c=>c.status==="Disponible");
+const reservedCars=cars.filter(c=>c.status==="Apartado");
+const soldCars=cars.filter(c=>c.status==="Vendido");
+renderCars(availableCars);
+renderCars(reservedCars,"reserved-cars");
+renderCars(soldCars,"sold-cars");
 
 const brandFilter=document.getElementById("filter-brand");
 const yearFilter=document.getElementById("filter-year");
-[...new Set(cars.map(c=>c.name.split(" ")[0]))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;brandFilter.appendChild(o);});
-[...new Set(cars.map(c=>String(c.year)))].sort((a,b)=>Number(b)-Number(a)).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;yearFilter.appendChild(o);});
+[...new Set(availableCars.map(c=>c.name.split(" ")[0]))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;brandFilter.appendChild(o);});
+[...new Set(availableCars.map(c=>String(c.year)))].sort((a,b)=>Number(b)-Number(a)).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;yearFilter.appendChild(o);});
 function applyFilters(){
  const b=brandFilter.value,y=yearFilter.value;
- const list=cars.filter(c=>(!b||c.name.split(" ")[0]===b)&&(!y||String(c.year)===y));
+ const list=availableCars.filter(c=>(!b||c.name.split(" ")[0]===b)&&(!y||String(c.year)===y));
  renderCars(list);
 }
 brandFilter.addEventListener("change",applyFilters);yearFilter.addEventListener("change",applyFilters);
@@ -181,43 +185,41 @@ document.getElementById("budget-search").addEventListener("click",()=>{
  const out=document.getElementById("budget-results");
  if(down<=0||cap<=0){out.textContent="Ingresa tu enganche disponible y tu mensualidad máxima para buscar opciones.";return;}
  const rate=.21/12, months=Number(document.getElementById("finance-months").value)||48;
- const matches=cars.filter(c=>{
-   const minDown=c.price*.30;
-   if(down<minDown)return false;
+ const matches=availableCars.filter(c=>{
+   if(down<c.price*.30)return false;
    const principal=c.price-down;
    const payment=principal<=0?0:principal*rate/(1-Math.pow(1+rate,-months));
    return payment<=cap;
  });
- out.innerHTML=matches.length
- ? `<b>Vehículos que podrían ajustarse a tu presupuesto (estimación a ${months} meses):</b><ul>${matches.map(c=>`<li>${c.name} ${c.year} — ${money(c.price)}; enganche mínimo ${money(c.price*.30)}.</li>`).join("")}</ul>`
- : "Con esos datos no encontramos vehículos que cumplan el enganche mínimo del 30% y la mensualidad indicada. Puedes ajustar tu presupuesto o consultar con un asesor.";
+ out.innerHTML=matches.length?`<b>Vehículos que podrían ajustarse a tu presupuesto (estimación a ${months} meses):</b><ul>${matches.map(c=>`<li>${c.name} ${c.year} — ${money(c.price)}; enganche mínimo ${money(c.price*.30)}.</li>`).join("")}</ul>`:"Con esos datos no encontramos vehículos que cumplan el enganche mínimo del 30% y la mensualidad indicada. Puedes ajustar tu presupuesto o consultar con un asesor.";
 });
 
 const financeCar=document.getElementById("finance-car");
-cars.forEach((c,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`${c.name} ${c.year}`;financeCar.appendChild(o);});
+availableCars.forEach((c,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`${c.name} ${c.year}`;financeCar.appendChild(o);});
 const financeMoney=n=>n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
 function updateFinance(){
  const price=Math.max(0,Number(document.getElementById("finance-price").value)||0);
  const downInput=document.getElementById("finance-down");
  let downPct=Number(downInput.value)||30;
- if(downPct<30){downPct=30;downInput.value="30";}
- if(downPct>90){downPct=90;downInput.value="90";}
+ if(downPct<30){downPct=30;downInput.value="30";}if(downPct>90){downPct=90;downInput.value="90";}
  const months=Number(document.getElementById("finance-months").value)||48;
- const down=price*downPct/100, principal=Math.max(0,price-down), monthlyRate=.21/12;
+ const down=price*downPct/100,principal=Math.max(0,price-down),monthlyRate=.21/12;
  const payment=principal===0?0:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
  document.getElementById("finance-payment").textContent=financeMoney(payment)+" MXN";
  document.getElementById("finance-down-value").textContent=financeMoney(down);
  document.getElementById("finance-principal").textContent=financeMoney(principal);
  document.getElementById("finance-term").textContent=months+" meses";
  document.getElementById("finance-total").textContent=financeMoney(payment*months);
- const c=financeCar.value===""?null:cars[Number(financeCar.value)];
+ const c=financeCar.value===""?null:availableCars[Number(financeCar.value)];
  const vehicle=c?`${c.name} ${c.year}`:"el vehículo";
  const msg=`Hola, quisiera una aproximación de cotización de financiamiento para ${vehicle}. Precio: ${financeMoney(price)}. Enganche: ${financeMoney(down)} (${downPct}%). Plazo: ${months} meses. Tasa de referencia ilustrativa: 21% anual. Mensualidad aproximada: ${financeMoney(payment)}.`;
  document.getElementById("finance-whatsapp").href="https://wa.me/525613526893?text="+encodeURIComponent(msg);
 }
 ["finance-price","finance-down","finance-months"].forEach(id=>document.getElementById(id).addEventListener("input",updateFinance));
-financeCar.addEventListener("change",()=>{if(financeCar.value!==""){document.getElementById("finance-price").value=cars[Number(financeCar.value)].price;}updateFinance();});
+financeCar.addEventListener("change",()=>{if(financeCar.value!=="")document.getElementById("finance-price").value=availableCars[Number(financeCar.value)].price;updateFinance();});
 updateFinance();
-
 document.getElementById("year").textContent=new Date().getFullYear();
-</script></body></html>
+</script>
+</body>
+</html>
+
