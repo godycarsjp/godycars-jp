@@ -1,0 +1,19 @@
+GODYCARS JP — sitio web inicial gratuito
+
+Contenido:
+- index.html: sitio público adaptable a celular y computadora.
+- assets/: logo e imágenes disponibles.
+
+Incluye los seis vehículos y ambos contactos de WhatsApp por vehículo.
+
+IMPORTANTE:
+Esta es una primera versión estática. Todavía NO está publicada en Internet y no incluye panel privado real de administración ni base de datos. No compartas datos de acceso en este paquete.
+
+Para publicarla sin pagar:
+1. Crea una cuenta gratuita en GitHub.
+2. Crea un repositorio público llamado godycars-jp.
+3. Sube index.html y la carpeta assets completa.
+4. En Settings > Pages, elige Deploy from a branch, selecciona main y /(root), y guarda.
+5. GitHub te dará una dirección pública gratuita con formato https://TUUSUARIO.github.io/godycars-jp/
+
+Las fotos disponibles se asignaron de forma provisional a las unidades donde la imagen era reconocible. Urvan queda con “Foto próximamente”; revisa las fotos antes de publicar.
